@@ -1,0 +1,13 @@
+# Static hosting of the client only. Point it to a running game server with
+# the VITE_SERVER_URL environment variable (Netlify site settings).
+[build]
+  command = "pnpm --filter @flagwarriors/client build"
+  publish = "apps/client/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
