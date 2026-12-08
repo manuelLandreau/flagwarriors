@@ -1,0 +1,592 @@
+:root {
+  --ink: #212529;
+  --paper: #ffffff;
+  --gold: #f7d51d;
+  --grass: #5fb21f;
+  --red: #e76e55;
+  --blue: #209cee;
+  --green: #92cc41;
+  --brick: url("./assets/sprites/paper.png");
+  --hud-height: 52px;
+  --bar-height: 76px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Press Start 2P", system-ui, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ink);
+  -webkit-font-smoothing: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+img,
+.sprite,
+canvas {
+  image-rendering: pixelated;
+}
+
+.screen {
+  min-height: 100dvh;
+}
+
+/* ---------- Sprites straight from the game sheets ---------- */
+
+.sprite {
+  display: inline-block;
+  background-repeat: no-repeat;
+}
+
+.sprite.warrior-red,
+.sprite.warrior-blue {
+  width: 40px;
+  height: 52px;
+  background-size: 320px 768px;
+  background-position: -8px 0;
+}
+.sprite.warrior-red {
+  background-image: url("./assets/sprites/warrior-red.png");
+}
+.sprite.warrior-blue {
+  background-image: url("./assets/sprites/warrior-blue.png");
+}
+.sprite.warrior-blue {
+  transform: scaleX(-1);
+}
+.sprite.walking {
+  animation: walk 0.5s steps(5) infinite;
+}
+@keyframes walk {
+  from {
+    background-position: -8px 0;
+  }
+  to {
+    background-position: -328px 0;
+  }
+}
+
+.sprite.flag-red,
+.sprite.flag-blue {
+  width: 48px;
+  height: 48px;
+  background-image: url("./assets/sprites/flags.png");
+  background-size: 192px 144px;
+  animation: flag 0.8s steps(4) infinite;
+}
+.sprite.flag-red {
+  --row: -48px;
+}
+.sprite.flag-blue {
+  --row: -96px;
+}
+@keyframes flag {
+  from {
+    background-position: 0 var(--row);
+  }
+  to {
+    background-position: -192px var(--row);
+  }
+}
+
+.sprite.icon-warrior {
+  width: 40px;
+  height: 46px;
+  background-image: url("./assets/sprites/warrior-red.png");
+  background-size: 320px 768px;
+  background-position: -8px 0;
+}
+.sprite.icon-tower,
+.sprite.icon-wall {
+  width: 32px;
+  height: 44px;
+  background-size: 48px 80px;
+}
+.sprite.icon-tower {
+  background-image: url("./assets/sprites/tower.png");
+}
+.sprite.icon-wall {
+  background-image: url("./assets/sprites/wall.png");
+}
+
+/* ---------- Menus ---------- */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+  background: var(--ink) var(--brick) repeat;
+  background-size: 240px 400px;
+}
+
+.menu-header {
+  width: min(440px, 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+main .menu-card.nes-container {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  text-align: center;
+  /* nes.css containers are transparent by default */
+  background: var(--paper);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+}
+
+.logo {
+  margin: 0;
+  line-height: 0;
+}
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 10px;
+  color: #6c757d;
+}
+
+.duel {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 56px;
+  padding: 4px 0;
+  background: linear-gradient(to bottom, transparent 70%, var(--grass) 70%);
+}
+.versus {
+  align-self: center;
+  margin: 0 12px;
+  color: var(--red);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 10px;
+  color: #6c757d;
+}
+.separator::before,
+.separator::after {
+  content: "";
+  flex: 1;
+  border-top: 4px dotted #adb5bd;
+}
+
+.join-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.join-row {
+  display: flex;
+  gap: 8px;
+}
+.code-input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.menu-footer {
+  width: min(440px, 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.menu-footer a {
+  filter: invert(1);
+}
+
+.lang-picker {
+  width: auto;
+}
+.lang-picker select {
+  padding: 4px 32px 4px 8px;
+  font-size: 10px;
+}
+
+.icon-button {
+  min-width: 40px;
+  height: 40px;
+  border: 4px solid var(--paper);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+.icon-button:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.icon-button.is-muted {
+  color: #6c757d;
+  border-color: #6c757d;
+}
+
+.waiting {
+  align-items: center;
+}
+.waiting .duel {
+  width: 100%;
+}
+.room-code {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 0.3em;
+  padding: 12px 0 12px 0.3em;
+  border: 4px dashed var(--ink);
+  width: 100%;
+}
+
+.blink {
+  animation: blink 1.2s steps(2, start) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- In game ---------- */
+
+.game {
+  height: 100dvh;
+  /* Exactly as wide as the 3:5 board, so both HUD bars line up with the grass. */
+  --chrome: calc(var(--hud-height) + var(--bar-height) + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  width: min(100vw, calc((100dvh - var(--chrome)) * 0.6));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  color: var(--paper);
+  background: var(--ink);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  touch-action: none;
+  user-select: none;
+}
+
+.hud-top {
+  height: var(--hud-height);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.hearts {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 8px;
+  line-height: 1;
+  gap: 4px;
+}
+.hearts.is-enemy {
+  align-items: flex-end;
+}
+.hearts-label {
+  color: var(--red);
+}
+.hearts.is-enemy .hearts-label {
+  color: var(--blue);
+}
+.hearts .nes-icon.is-small {
+  margin: 0;
+}
+.hearts .nes-icon.is-small::before {
+  /* nes.css small icons are a bit big for a phone HUD */
+  transform: scale(0.75);
+}
+
+.stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.notice {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 16px);
+  padding: 6px 10px;
+  font-size: 9px;
+  text-align: center;
+  color: var(--paper);
+  background: rgba(33, 37, 41, 0.85);
+  border: 3px solid var(--paper);
+  pointer-events: none;
+}
+.notice.is-fresh {
+  color: var(--gold);
+  border-color: var(--gold);
+  animation: pop 0.25s steps(3);
+}
+@keyframes pop {
+  from {
+    transform: translateX(-50%) scale(0.6);
+  }
+}
+
+.hud-bottom {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  height: var(--bar-height);
+  border-top: 4px solid #000;
+  background: #2b3035;
+}
+
+.toolbar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.toolbar.is-waiting,
+.toolbar .hint {
+  font-size: 9px;
+  line-height: 1.5;
+}
+.tools {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+.tool {
+  position: relative;
+  width: 48px;
+  height: 58px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3d444b;
+  border: 4px solid #000;
+  cursor: pointer;
+}
+.tool.is-active {
+  border-color: var(--gold);
+  background: #4f5a63;
+}
+.tool.is-empty .sprite {
+  opacity: 0.3;
+}
+.tool-count {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 20px;
+  padding: 2px 3px;
+  font-size: 8px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid #000;
+}
+.tool.is-empty .tool-count {
+  background: var(--green);
+}
+
+.hud-bottom .nes-btn {
+  padding: 4px 8px;
+  font-size: 10px;
+}
+.hud-actions {
+  display: flex;
+  gap: 6px;
+}
+.chat-button {
+  position: relative;
+}
+.badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  min-width: 18px;
+  padding: 2px;
+  font-size: 8px;
+  line-height: 1.2;
+  color: var(--paper);
+  background: var(--red);
+  border: 2px solid #000;
+}
+
+main .chat.nes-container {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  max-height: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 10px;
+}
+.chat-close {
+  position: absolute;
+  top: -6px;
+  right: 4px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+.chat-lines {
+  flex: 1;
+  min-height: 80px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.chat-line {
+  display: flex;
+}
+.chat-line.is-mine {
+  justify-content: flex-end;
+}
+.chat-line .nes-balloon {
+  max-width: 85%;
+  padding: 6px 10px;
+  margin: 4px 8px 16px;
+  word-break: break-word;
+}
+.chat-line .nes-balloon p {
+  margin: 0;
+}
+.chat-form {
+  display: flex;
+  gap: 6px;
+}
+.chat-form .nes-input {
+  min-width: 0;
+  padding: 4px 8px;
+}
+.chat-form .nes-btn {
+  padding: 4px 8px;
+}
+
+/* ---------- Dialogs ---------- */
+
+.pixel-dialog {
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 20px;
+  font-size: 11px;
+  color: var(--ink);
+}
+.pixel-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+.pixel-dialog .title {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.pixel-dialog .dialog-body p {
+  margin: 0 0 12px;
+}
+.dialog-menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.help-image {
+  display: block;
+  margin: 0 auto 8px;
+  width: 152px;
+}
+.help-list {
+  padding-left: 20px;
+  margin: 0;
+}
+.help-list li {
+  margin-bottom: 8px;
+}
+.result-icon {
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .tool {
+    width: 42px;
+  }
+  .hud-bottom .nes-btn {
+    padding: 4px 6px;
+  }
+}
+
+.icon-button svg,
+.icon-btn svg {
+  display: block;
+  margin: auto;
+}
+.hud-top .icon-button {
+  min-width: 36px;
+  height: 36px;
+  border-width: 3px;
+  position: relative;
+}
+.hud-bottom .icon-btn {
+  padding: 6px 8px;
+}
